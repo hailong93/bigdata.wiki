@@ -12,18 +12,19 @@ Linux是一种自由和开放源码的操作系统，存在着许多不同的Lin
 移动手持系统
 # 虚拟机
 >1. 定义：一台虚拟的电脑.
->2. 虚拟机软件：VmWare		:收费的.
-VirtualBox	:免费的.
+>2. 虚拟机软件：
+>> VmWare		:收费的.
+>> VirtualBox	:免费的.
 # 分区
 >1. 分区类型：
 >>* 主分区：最多只能有4个。
 >>* 扩展分区：最多只能有一个，主分区加扩展分区最多有4个，不能写入数据只能包含逻
 			辑分区；
 >2. 示意图：
- 
+> ![分区示意图](https://github.com/hailong93/bigdata/blob/master/pichers/redBlackAddNewNodeFlew.png)
 # 格式化
 >1. 定义：
-格式化（高级格式化）又称逻辑格式化，指根据用户选定的文件系统（如：FAT6，FAT32，NTFS,EXT2，EXT3，EXT4）在磁盘的特定区域写入特定数据，在分区中画出一片用于文件的分配表、目录表等用于文件管理的磁盘空间。
+> 格式化（高级格式化）又称逻辑格式化，指根据用户选定的文件系统（如：FAT6，FAT32，NTFS,EXT2，EXT3，EXT4）在磁盘的特定区域写入特定数据，在分区中画出一片用于文件的分配表、目录表等用于文件管理的磁盘空间。
 # 硬件设备文件名：
 | 硬件 | 设备文件名 |
 |- |- |
@@ -42,20 +43,21 @@ VirtualBox	:免费的.
 >> 1,2,3,4只能给主分区使用，逻辑分区从5开始。
  
 # 挂载
-1.	定义：把目录与分区链接起来的过程。其中目录称为挂载点。
-2.	必须的分区：
-/（根分区）、swap分区（交换分区，内存的2倍，虚拟内存）
-	推荐分区：
-		/boot(启动分区，200mb左右)
+>1.	定义：把目录与分区链接起来的过程。其中目录称为挂载点。
+>
+>2.	必须的分区：/（根分区）、swap分区（交换分区，内存的2倍，虚拟内存）
+>
+>3. 推荐分区：/boot(启动分区，200mb左右)
 #  常见问题
-1.	网卡相关：
-1.如果执行ifconfig命令时只有lo信息，没有网卡信息：
-执行ifconfig eth0 up 命令
-2.如果网卡信息中没有ip的信息：
-执行dhclient eth0 命令
-2.  配置网卡的配置文件路径：/etc/sysconfig/network-scripts/ifcfg-eth0
-3.  解决克隆后eth0网卡不见得问题：
-	修改：/etc/sysconfig/network-script/ifcfg-eth0  （删掉UUID，HWADDR,修改ip）
+>1. 如果执行ifconfig命令时只有lo信息，没有网卡信息：
+>>执行ifconfig eth0 up 命令.
+>
+>2. 如果网卡信息中没有ip的信息：
+>>执行dhclient eth0 命令
+>>配置网卡的配置文件路径：/etc/sysconfig/network-scripts/ifcfg-eth0
+>
+>3. 解决克隆后eth0网卡不见得问题：
+>> 修改：/etc/sysconfig/network-script/ifcfg-eth0  （删掉UUID，HWADDR,修改ip）
 	rm -rf   /etc/udev/rules.d/70-persistent-net.rules  
 	或者修改这个文件,把eth1的物理地址复制给eth0,然后删掉eth1的配置
 	重启。
