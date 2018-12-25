@@ -61,121 +61,140 @@ Linux是一种自由和开放源码的操作系统，存在着许多不同的Lin
 	rm -rf   /etc/udev/rules.d/70-persistent-net.rules  
 	或者修改这个文件,把eth1的物理地址复制给eth0,然后删掉eth1的配置
 	重启。
-4）解决linux中安装jdk版本不一致的问题
-	which java ——查看默认的jdk安装路径，加入出来的是：/usr/bin/java
-cd /usr/bin——-进入usr目录下的bin目录下
-sudo rm -rf java ———删除默认的java
-sudo ln -s $JAVA_HOME/bin/java /usr/bin/java——–将自己安装的java链接到默认java安装路径下
-Java -version ——-检测是否成功
-2.	常用命令
-2.	基本命令的概念
-分为内容命令和外部命令。内部命令就是linux内置好的命令，可以直接使用。外部命令就是安装的一些软件等。
-1.	type 命令类型
- 
-shell builtin:这就是说明echo是一个内部命令。
-2.	file  文件类型
- 
-是一个二进制执行文件
-3.	help  内部命令清单，附带语法格式描述
-内部命令可以同help命令来学习。
-4.	man :帮助手册manual
-yum install man man-pages –y
-用法：
-1.	用户命令(/bin,/usr/bin,/usr/local/bin)
-2.	系统调用 （man 2 read）--相关内核态，用户态
-3.	库用户
-4.	特殊文件(设备文件)
-5.	文件格式(配置文件的语法)
-6.	游戏
-7.	杂项（Miscellaneous）
-8.	管理命令(/sbin,/usr/sbin,/usr/local/sbin)
-2.1	文件系统相关命令
-1.	df：显示磁盘使用情况
-df -h
-2.	du：显示文件系统使用情况
-du -sh
-du -a
-3.	ls：显示目录
-ls -alhrt
-4.	cd：切换工作目录
-5.	pwd：显示当前工作目录
-6.	mkdir：创建目录
-mkdir -p ./a/b/c
-mkdir a/{1,2,3}dir
- 
- 
-7.	rm：删除
-rm -f
-rm -rf /
-8.	cp：拷贝
-cp /etc/{profile,inittab} ./
-cp -r ./a ./new
-cp -l  cp -s
-9.	mv：移动
-10.	ln：链接
-格式：ln [变量] [原文件] [目标文件]
-功能：生成链接文件
-变量：-s:   生成软链接（不加就生成硬链接）
-硬链接：
-	拥有相同的i节点和存储block块，可以视为一个文件。
-	可通过i节点识别
-	不能跨分区
-	不能针对目录使用
-软链接：
-	类似于widows的快捷方式
-	软链接拥有自己的i节点和block块，但数据块中只保存原文件的文件名和i节点号并没有实际的文件数据。
-	软链接的权限都为rwxrwxrwx
-	修改任意文件另一个都会改变
-	删除原文件软链接将不能再使用。
+>4. 解决linux中安装jdk版本不一致的问题
+>>which java ——查看默认的jdk安装路径，加入出来的是：/usr/bin/java
 
-11.	stat   查看文件的元数据
-12.	touch  创建空文件/把已有的文件三个时间刷成同一时间
-2.2 用户和组的操作命令
-uid :普通用户 500~60000
-groups:组
-1.	useradd [参数] oracle       添加用户
-指定uid: useradd –u 666 mysql
+>>cd /usr/bin——-进入usr目录下的bin目录下
+
+>>sudo rm -rf java ———删除默认的java
+
+>>sudo ln -s $JAVA_HOME/bin/java /usr/bin/java——–将自己安装的java链接到默认java安装路径下
+
+>>Java -version ——-检测是否成功
+# 常用命令
+## 基本命令的概念
+>分为内容命令和外部命令。内部命令就是linux内置好的命令，可以直接使用。外部命令就是安装的一些软件等。
+>1. type 命令类型
+>> shell builtin:这就是说明echo是一个内部命令。
+>2. file  文件类型
+>>![file命令](https://github.com/hailong93/bigdata/blob/master/pichers/redBlackAddNewNodeFlew.png)
+>>是一个二进制执行文件
+>3. help  内部命令清单，附带语法格式描述
+>>内部命令可以同help命令来学习。
+>4. man :帮助手册manual
+>>yum install man man-pages –y
+
+>>**用法**：
+>>>1.	用户命令(/bin,/usr/bin,/usr/local/bin)
+>>>2.	系统调用 （man 2 read）--相关内核态，用户态
+>>>3.	库用户
+>>>4.	特殊文件(设备文件)
+>>>5.	文件格式(配置文件的语法)
+>>>6.	游戏
+>>>7.	杂项（Miscellaneous）
+>>>8.	管理命令(/sbin,/usr/sbin,/usr/local/sbin)
+## 文件系统相关命令
+> 1. df：显示磁盘使用情况
+>> df -h
+> 2. du：显示文件系统使用情况
+>>du -sh
+
+>>du -a
+> 3. ls：显示目录
+>> ls -alhrt
+> 4. cd：切换工作目录
+> 5. pwd：显示当前工作目录
+> 6. mkdir：创建目录
+>>mkdir -p ./a/b/c
+
+>>mkdir a/{1,2,3}dir
  
-指定组： useradd –g 0 mysql
  
-2.	id 用户名           查看已有用户
-3.	more /etc/passwd     查看已用的所有用户
-4.	userdel -r mysql			删除用户
-passwd 密码         添加密码
-5.	修改用户： usermod [参数] 用户名
+> 7. rm：删除
+>>rm -f
+
+>>rm -rf /
+> 8. cp：拷贝
+>>cp /etc/{profile,inittab} ./
+
+>>cp -r ./a ./new
+
+>>cp -l  cp -s
+> 9. mv：移动
+> 10. ln：链接
+>>格式：ln [变量] [原文件] [目标文件]
+
+## 功能：生成链接文件
+>* 变量：-s:   生成软链接（不加就生成硬链接）
+
+>硬链接：
+>>*	拥有相同的i节点和存储block块，可以视为一个文件。
+>>*	可通过i节点识别
+>>*	不能跨分区
+>>*	不能针对目录使用
+
+>软链接：
+>>*	类似于widows的快捷方式
+>>*	软链接拥有自己的i节点和block块，但数据块中只保存原文件的文件名和i节点号并没有实际的文件数据。
+>>*	软链接的权限都为rwxrwxrwx
+>>*	修改任意文件另一个都会改变
+>>*	删除原文件软链接将不能再使用。
+
+> 11. stat   查看文件的元数据
+> 12. touch  创建空文件/把已有的文件三个时间刷成同一时间
+## 用户和组的操作命令
+> uid :普通用户 500~60000
+
+> groups:组
+> 1. useradd [参数] oracle       添加用户
+>> 指定uid: useradd –u 666 mysql
  
-6.	添加组
-groupadd –g 666 组名
+>> 指定组： useradd –g 0 mysql
  
-7.	删除组
-groupdel z666
-8.	添加到某个组
-gpasswd –a 用户名 组名
-9.	chmod    修改文件的权限
-10.	chown    修改属主属组信息
-chown user01:share dir1;
-11.	usermod   修改用户的原始信息
-usermod –a –G mysql user01
-2.3查看文件内容相关命令
-1.  cat  从头到尾全量输出打印
-2.  more  分屏显示，只能从上到下看一次
-3.  less   分屏显示，可以上线往复看，b 向上一页，空格 向下一页
-4.  head  看头几条数据
-head -2 /etc/profile
-5.	tail   看尾几行
-tail -2 /etc/profile
-tail –f
-6.	管道 |  衔接两个命令的输出与输入，把前一个命令的输出结果作为第二个命令的输入
-cat b.txt  |  head -3
-7.	vi 命令
-a.	打开文件
-vim /path/to/somefile
-vim +# :打开文件，并定位于第#行
-vim +：打开文件，定位至最后一行
-vim +/PATTERN 打开文件，定位至第一次被PATTERN匹配到的行的行首
-:set nu  显示行号
-ctrl+a 光标移动到最前面
-b.	关闭文件
+> 2.	id 用户名           查看已有用户
+> 3.	more /etc/passwd     查看已用的所有用户
+> 4.	userdel -r mysql			删除用户
+>> passwd 密码         添加密码
+> 5.	修改用户： usermod [参数] 用户名
+ 
+> 6.	添加组
+>> groupadd –g 666 组名
+ 
+> 7.	删除组
+>> groupdel z666
+> 8.	添加到某个组
+>> gpasswd –a 用户名 组名
+> 9.	chmod    修改文件的权限
+> 10.	chown    修改属主属组信息
+>> chown user01:share dir1;
+> 11.	usermod   修改用户的原始信息
+>> usermod –a –G mysql user01
+## 2.3查看文件内容相关命令
+> 1.  cat  从头到尾全量输出打印
+> 2.  more  分屏显示，只能从上到下看一次
+> 3.  less   分屏显示，可以上线往复看，b 向上一页，空格 向下一页
+> 4.  head  看头几条数据
+>> head -2 /etc/profile
+> 5.	tail   看尾几行
+>> tail -2 /etc/profile
+>> tail –f
+> 6.	管道 |  衔接两个命令的输出与输入，把前一个命令的输出结果作为第二个命令的输入
+>> cat b.txt  |  head -3
+> 7.	vi 命令
+>* a.	打开文件
+>> vim /path/to/somefile
+
+>> vim +# :打开文件，并定位于第#行
+
+>> vim +：打开文件，定位至最后一行
+
+>> vim +/PATTERN 打开文件，定位至第一次被PATTERN匹配到的行的行首
+
+>> :set nu  显示行号
+
+>> ctrl+a 光标移动到最前面
+
+>* b.	关闭文件
 首先是末行模式：
 	:q  退出  没有动过文件
 :wq 保存并退出   动过了，不后悔
